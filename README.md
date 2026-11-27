@@ -1,10 +1,65 @@
-# 🤖 DIO Agent
+# 🛡️ DIO Agent — Especialização em Cibersegurança & AppSec
+
+> Uma evolução do **[DIO Agent](https://dio.me)** especializada em mentoria de cibersegurança e análise aprofundada de vulnerabilidades (Deep Dive).
+
+---
+
+## 🎯 Sobre esta Especialização
+
+### 1. De onde veio essa ideia?
+Já ouviu falar de uma vulnerabilidade em um sistema seu ou de sua organização, aplicou um patch de segurança, o problema foi resolvido e vida que segue? Porém, muitas vezes não pesquisamos para entender **por que** essa falha acontece, seja por falta de documentação acessível ou porque os termos técnicos são complexos demais.
+
+Cada falha de segurança é como um tijolo frágil em um muro seguro: ela conta uma história sobre o sistema. Profissionais de cibersegurança devem, acima de tudo, compreender a essência da falha antes mesmo de tentar explorá-la ou corrigi-la.
+
+Com base nisso, esta evolução transforma o **DIO Agent** em um **mentor de cibersegurança**, capaz de conduzir o estudante passo a passo pela anatomia da falha, da causa raiz ao baixo nível, com foco em segurança defensiva, didática e testes não invasivos.
+
+---
+
+### 2. Como funciona a Skill `vulnerability-deep-dive`?
+A análise do agente é dividida em etapas estruturadas:
+
+1. **Contextualização e Diagnóstico:** O agente pergunta o nível de conhecimento prévio e o objetivo do estudante antes de sair dando comandos ou respostas prontas.
+2. **Origem e Causa Raiz:** Investiga como a falha surgiu no baixo e alto nível, qual a falha lógica ou de arquitetura e como costuma ser descoberta.
+3. **Exemplo Prático e Didático:** Demonstra o contraste entre o código vulnerável e o comportamento esperado com código mínimo de laboratório.
+4. **Verificação Passiva / Não Invasiva:** Ensina a checar a presença da falha de forma segura no Linux/ambiente local sem causar negação de serviço (DoS).
+5. **Mitigação e Defesa em Profundidade:** Apresenta a correção da causa raiz e camadas adicionais de proteção (menor privilégio, WAF, sanitização).
+6. **Checagem de Entendimento (Mentoria):** Faz perguntas instigantes (uma por vez) para testar se o estudante realmente absorveu o conceito.
+
+---
+
+### 3. O que foi Adicionado e Alterado?
+
+Para especializar o agente mantendo sua compatibilidade com qualquer harness (`AGENTS.md` standard) sem necessidade de retreinar modelos:
+
+* 📄 **`skills/vulnerability-deep-dive/SKILL.md` (Novo):** Roteiro que guia o agente na investigação defensiva completa de qualquer vulnerabilidade ou CVE.
+* 📄 **`agent/knowledge/security-basics.md` (Novo):** Base teórica contendo a Tríade CIA (Confidencialidade, Integridade e Disponibilidade), a distinção entre Ameaça, Vulnerabilidade e Risco, catálogos CWE/CVE/CVSS e boas práticas de laboratório.
+* 📄 **`AGENTS.md` (Atualizado):** Mapeamento da nova base de conhecimento e registro da nova skill na tabela oficial de skills.
+* 🧪 **`app.py` e `app_secure.py` (Laboratório Prático):** Scripts em Python simulando um cenário de login vulnerável a SQL Injection (`app.py`) e sua respectiva mitigação via *Prepared Statements* (`app_secure.py`).
+
+---
+
+### 4. Laboratório Prático: Testando o Cenário de SQL Injection
+
+No repositório foram incluídos dois scripts para teste:
+
+```bash
+# Executa o login vulnerável (demonstra o bypass com payload)
+python app.py
+
+# Executa o login seguro (demonstra a mitigação com parametrização)
+python app_secure.py
+```
+
+Você pode pedir ao DIO Agent no terminal:
+> *"Analise o arquivo app.py sob a ótica de AppSec. Me explique por que esse código é vulnerável, qual é a falha no baixo nível, como simular com segurança e como corrigir."*
+
+---
+
+# 🤖 Documentação Original do DIO Agent
 
 > Seu mentor com Inteligência Artificial para aprender mais e melhor na [DIO](https://dio.me).
 
 O **DIO Agent** é um agente de IA que acompanha você na sua jornada de estudos. Ele conhece as experiências da DIO (Bootcamps, Formações, Cursos, Desafios e muito mais) e ajuda você a estudar, praticar e planejar a sua carreira.
-
-Você não precisa saber programar nem instalar nada complicado. Em **3 passos**, o seu mentor está pronto para usar.
 
 ---
 
@@ -51,6 +106,7 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 
 | Skill | Para que serve | Experimente pedir |
 |-------|----------------|-------------------|
+| [Investigar vulnerabilidade](skills/vulnerability-deep-dive/SKILL.md) | Explica a causa raiz de uma falha/CVE, testes seguros e mitigação | "Me explica a vulnerabilidade no app.py e como ela funciona a fundo" |
 | [Plano de estudos](skills/study-plan/SKILL.md) | Organiza o que estudar, em que ordem e em quanto tempo | "Quero concluir este Bootcamp em 2 meses, me ajuda?" |
 | [Destravar desafio](skills/unblock-challenge/SKILL.md) | Conduz você até a solução de um desafio, sem dar a resposta pronta | "Travei nesse desafio, me ajuda?" |
 | [Explicar conceito](skills/explain-concept/SKILL.md) | Explica conceitos de forma simples, com analogias e exemplos | "Não entendi o que é uma API." |
@@ -66,6 +122,16 @@ A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, 
 
 Copie, preencha o que está entre colchetes e envie. Não precisa de formato perfeito: o agente pede mais detalhes se precisar.
 
+**🛡️ Investigar vulnerabilidade**
+
+```
+Quero entender uma falha de segurança a fundo.
+- Nome ou CVE da falha: [ex: SQL Injection, CVE-2021-44228]
+- Onde vi ou onde está ocorrendo: [ex: no arquivo app.py, vi numa notícia de tecnologia]
+- Meu nível atual em segurança: [iniciante, nunca vi, intermediário]
+Me ajuda a entender a causa raiz, como reproduzir em laboratório e como corrigir com segurança.
+```
+
 **🗺️ Plano de estudos**
 
 ```
@@ -74,7 +140,7 @@ Quero montar um plano de estudos.
 - O que quero fazer na DIO: [link ou nome do Bootcamp, Formação, Aceleração ou Carreira]
 - O que já tenho: [um plano de ação ou de estudos, se tiver]
 - Meu nível hoje: [iniciante, intermediário, avançado]
-- Tempo disponível: [ex: 1 hora por dia, de segunda a sexta]
+- Tempo disponível: [ex: 1 hora por dia, de segunda a semana]
 ```
 
 **🔓 Destravar desafio**
@@ -115,12 +181,14 @@ O DIO Agent evolui com o tempo. Se você usou Git, rode `git pull` no terminal, 
 
 ```
 dio-agent/
-├── README.md                Este guia
+├── README.md                Este guia completo com a especialização de segurança
 ├── AGENTS.md                Definição do agente (lida pelo harness)
 ├── CLAUDE.md                Atalho para o Claude Code
+├── app.py                   Laboratório: autenticação vulnerável a SQL Injection
+├── app_secure.py            Laboratório: autenticação mitigada com Prepared Statements
 ├── agent/
 │   ├── persona.md           A personalidade e o tom do agente
-│   └── knowledge/           O que o agente sabe sobre a DIO
+│   └── knowledge/           Base de conhecimento (DIO e Security Basics)
 ├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
 └── docs/
     ├── glossary.md          Glossário de termos
